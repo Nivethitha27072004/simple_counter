@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>simple counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #a8bfd7;
+        }
+        .container {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #fff;
+             margin-top: 10px;;
+          margin-left:500px;
+          max-width: 500px;
+        }
+         
+        .counter {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            margin: 5px;
+            cursor: pointer;
+            background-color: #a8bfd7;
+        }
+         button :hover{
+            background-color: #a8bfd7;
+            box-shadow: 0 0 0 rgba(25, 24, 24, 0.4);
+        }
+        .clicks {
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="counter">
+            <p id="count">0</p>
+        </div>
+        <div>
+            <button onclick="inc()">Increment</button>
+            <button onclick="dec()">Decrement</button>
+        </div>
+        <div class="clicks">
+            <p>Clicks on increment: <span id="incCount">0</span></p>
+            <p>Clicks on decrement: <span id="decCount">0</span></p>
+        </div>
+    </div>
+    <script>
+        let c = 0, ci = 0, cd = 0;
+        const count = document.getElementById("count");
+        const incCount = document.getElementById("incCount");
+        const decCount = document.getElementById("decCount");
+        function inc() {
+            c++;
+            ci = (ci >= 5) ? 0 : ci + 1;
+            update();
+        }
+        function dec() {
+            c = c > 0 ? c - 1 : 0;
+            cd = (cd >= 5) ? 0 : cd + 1;
+            update();
+        }
+        function update() {
+            count.textContent = c;
+            incCount.textContent = ci;
+            decCount.textContent = cd;
+        }
+    </script>
+</body>
+</html>
+
+
